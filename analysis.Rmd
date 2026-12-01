@@ -177,6 +177,11 @@ whitehead3 <- results %>%
   filter(dataset_id == 62) %>% # data taken from Experiment 3 in Whitehead, Brewer & Blais (2019)
   clean_data(accuracy_cutoff = 0.50)
 
+faßbender <- results %>%
+  filter(authors == unique(results$authors)[10]) %>%
+  filter(within_description == "first measurement wave") %>% 
+  clean_data(accuracy_cutoff = 0.50)
+
 datasets <- list(
   "Enkavi et al. (2019)" = enkavi,
   "Hedge et al. (2018)" = hedge,
@@ -198,7 +203,8 @@ datasets <- list(
   "von Bastian et al. (2016)" = von_bastian,
   "Whitehead et al. (2020), experiment 1" = whitehead1,
   "Whitehead et al. (2020), experiment 2" = whitehead2,
-  "Whitehead et al. (2020), experiment 3" = whitehead3
+  "Whitehead et al. (2020), experiment 3" = whitehead3,
+  "Faßbender et al. (2023)" = faßbender
 )
 ```
 
